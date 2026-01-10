@@ -6,9 +6,13 @@ export default function CampaignDetails() {
     const navigate = useNavigate();
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8">
+    <div className="max-w-6xl mx-auto space-y-8">
       {/* Page Header */}
       <div>
+        <p className="text-sm text-gray-500 mb-1">
+  Campaigns <span className="mx-1">›</span> New Campaign
+</p>
+
         <h1 className="text-3xl font-bold text-gray-900">
           Campaign Details
         </h1>
@@ -21,13 +25,17 @@ export default function CampaignDetails() {
       <Stepper currentStep={1} />
 
       {/* Main Card */}
-      <div className="bg-white border rounded-xl p-8 shadow-sm space-y-10">
+<div className="bg-white dark:bg-[#1a1625] border border-gray-200 dark:border-[#2a2a35] rounded-xl p-8 shadow-sm">
         
         {/* General Information */}
         <div className="space-y-6">
-          <h2 className="text-lg font-semibold text-gray-900">
-            General Information
-          </h2>
+          <h2 className="text-lg font-semibold flex items-center gap-2 text-gray-900">
+  <span className="material-symbols-outlined text-indigo-600 text-[20px]">
+    info
+  </span>
+  General Information
+</h2>
+
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
@@ -64,9 +72,13 @@ export default function CampaignDetails() {
 
         {/* RCS Capabilities */}
         <div className="space-y-4">
-          <h2 className="text-lg font-semibold text-gray-900">
-            RCS Capabilities
-          </h2>
+          <h2 className="text-lg font-semibold flex items-center gap-2 text-gray-900 dark:text-white">
+  <span className="material-symbols-outlined text-indigo-600 text-[20px]">
+    smartphone
+  </span>
+  RCS Capabilities
+</h2>
+
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[

@@ -5,7 +5,7 @@ export default function CampaignRecipients() {
   const navigate = useNavigate();
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8">
+    <div className="max-w-6xl mx-auto space-y-8">
       {/* Page Header */}
       <div>
         <h1 className="text-3xl font-bold text-gray-900">
@@ -20,13 +20,17 @@ export default function CampaignRecipients() {
       <Stepper currentStep={2} />
 
       {/* Main Card */}
-      <div className="bg-white border rounded-xl p-8 shadow-sm space-y-8">
+<div className="bg-white dark:bg-[#1a1625] border border-gray-200 dark:border-[#2a2a35] rounded-xl p-8 shadow-sm">
 
-        {/* Upload Section */}
+        {/* Upload Section */}  
         <div>
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">
-            Upload Contact File
-          </h2>
+          <h2 className="text-lg font-semibold flex items-center gap-2 text-gray-900 dark:text-white mb-4">
+  <span className="material-symbols-outlined text-indigo-600 text-[20px]">
+    upload_file
+  </span>
+  Upload Contact File
+</h2>
+
 
           <div className="border-2 border-dashed rounded-xl p-10 text-center bg-gray-50">
             <p className="text-sm text-gray-600 mb-2">
@@ -38,6 +42,10 @@ export default function CampaignRecipients() {
             <button className="px-5 py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
               Browse File
             </button>
+            <p className="text-xs text-gray-500 mt-2">
+  Supported formats: CSV, XLSX · Max size 25MB
+</p>
+
           </div>
         </div>
 
