@@ -1,7 +1,38 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import api from "../services/api";
 
 export default function Login() {
   const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setError("");
+    
+    if (!email || !password) {
+      setError("Please enter both email and password.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const res = await api.post('/auth/login', { email, password });
+      
+      if (res.data.success) {
+        localStorage.setItem('token', res.data.token);
+        localStorage.setItem('user', JSON.stringify(res.data.user));
+        navigate("/campaign/details"); // redirect to main app
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || "Login failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#f6f6f8] relative">
@@ -19,16 +50,22 @@ export default function Login() {
           </p>
         </div>
 
-        <div className="space-y-4">
+        <form onSubmit={handleLogin} className="space-y-4">
+
+          {error && <div className="text-red-500 text-sm mb-2">{error}</div>}
 
           <input
             type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             placeholder="name@company.com"
             className="w-full h-12 px-4 border rounded-lg"
           />
 
           <input
             type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
             className="w-full h-12 px-4 border rounded-lg"
           />
@@ -40,13 +77,14 @@ export default function Login() {
           </div>
 
           <button
-            onClick={() => navigate("/analytics")}
-            className="w-full h-12 bg-indigo-600 text-white rounded-lg"
+            type="submit"
+            disabled={loading}
+            className={`w-full h-12 text-white rounded-lg ${loading ? 'bg-indigo-400' : 'bg-indigo-600'}`}
           >
-            Sign In
+            {loading ? 'Signing in...' : 'Sign In'}
           </button>
 
-        </div>
+        </form>
       </div>
     </div>
   );
